@@ -1,0 +1,60 @@
+# ── Web framework ─────────────────────────────────────────────
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+
+# ── Database ──────────────────────────────────────────────────
+sqlalchemy==2.0.36
+aiosqlite==0.20.0
+alembic==1.14.0
+
+# ── Validation & settings ─────────────────────────────────────
+pydantic==2.10.3
+pydantic-settings==2.6.1
+python-dotenv==1.0.1
+
+# ── HTTP client (REST connectors + optional Ollama dev backend)
+httpx==0.28.1
+aiofiles==24.1.0
+
+# ── LLM — embedded inference (production / air-gap) ──────────
+# llama-cpp-python is the target production runtime (GGUF models, in-process, no server).
+# Requires cmake + C++ compiler to build from source.
+# For dev: Ollama is used via httpx (already installed above) — same interface.
+# For production installer: bundle a pre-built llama-cpp-python wheel.
+# Install manually when cmake is available:
+#   pip install cmake && pip install llama-cpp-python
+# llama-cpp-python>=0.3.2   ← uncomment when build tools are present
+
+# ── Workflow & config ─────────────────────────────────────────
+pyyaml==6.0.2
+jsonschema==4.23.0
+
+# ── File watching ─────────────────────────────────────────────
+watchdog==6.0.0
+
+# ── RPA & UI automation ───────────────────────────────────────
+pywinauto==0.6.8
+pyautogui==0.9.54
+opencv-python==4.10.0.84
+Pillow>=9.1.0
+
+# ── Data parsing (versions kept compatible with fcsparser) ────
+fcsparser==0.2.8
+h5py==3.12.1
+pandas>=2.0.0
+numpy>=1.24.0
+
+# ── Report generation (pure Python — no native GTK deps) ──────
+jinja2==3.1.4
+reportlab>=4.2.0
+
+# ── Logging ───────────────────────────────────────────────────
+loguru==0.7.3
+
+# ── Dev / test ────────────────────────────────────────────────
+pytest==8.3.4
+pytest-asyncio==0.24.0
+pytest-cov==6.0.0
+ruff==0.8.4
+black==24.10.0
